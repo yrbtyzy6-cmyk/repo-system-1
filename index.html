@@ -1,191 +1,186 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نظام ريبو كوينز</title>
+<title>𝗦𝗧𝗥 𝗖𝗢ＭＭ𝗨𝗡𝗜𝗧𝗬 | ستار كميونتي</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-  body { font-family: Arial, sans-serif; background: #fff; color: #111; line-height: 1.6; margin: 20px; }
-  h1, h2, h3 { color: #222; }
-  ul { margin-left: 20px; }
-  section { margin-bottom: 30px; }
-  .card-type { font-weight: bold; color: #d35400; }
-  .salary { color: #2980b9; font-weight: bold; }
+:root {
+    --bg-gradient: linear-gradient(135deg, #020202 0%, #0d0d12 100%);
+    --card-bg: #11141b;
+    --border-color: #2d2d10;
+    --text-gold: #d4af37;
+    --text-white: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-gradient); color: var(--text-white); }
+.container { max-width: 1100px; margin:auto; padding:20px; }
+header { text-align:center; margin-bottom:30px; }
+header h1 { color: var(--text-gold); font-size:2.5rem; }
+header p { font-weight:bold; color:#fff; }
+
+.tab-container { display:flex; flex-direction:column; }
+.tabs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+.tab-btn {
+    flex:1; padding:12px 20px; border-radius:10px; background: var(--card-bg);
+    border:1px solid var(--border-color); cursor:pointer; text-align:center; font-weight:bold;
+    transition:0.3s;
+}
+.tab-btn.active { background: var(--text-gold); color:#000; border-color: var(--text-gold); }
+.tab-content { display:none; animation:fadeIn 0.4s ease-in-out; }
+.tab-content.active { display:block; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.section { background: rgba(17,20,27,0.8); border:1px solid var(--border-color); border-radius:15px; padding:20px; margin-bottom:20px; }
+
+.intro-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin-top:20px; }
+.intro-card { background: rgba(255,255,255,0.03); border:1px solid var(--border-color); padding:20px; border-radius:15px; transition:0.3s; }
+.intro-card:hover { border-color: var(--text-gold); background: rgba(212,175,55,0.05); }
+.intro-card i { color: var(--text-gold); font-size:1.5rem; margin-bottom:10px; display:block; }
+.intro-card h4 { color: var(--text-gold); margin-bottom:8px; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; }
+.card { background: var(--card-bg); border:1px solid var(--border-color); border-radius:15px; padding:15px; text-align:center; transition:0.3s; color:white; text-decoration:none; }
+.card:hover { border-color: var(--text-gold); transform:translateY(-5px); background: rgba(212,175,55,0.1); }
+
+.rank-tag { display:inline-block; font-size:0.7rem; padding:3px 12px; border-radius:6px; margin-top:8px; font-weight:bold; border:1px solid; }
+.rank-sanji { color:#ffdf60; background:rgba(255,223,96,0.1); border-color:#ffdf60; }
+.rank-black { color:#ffffff; background:#000; border-color:#ffdf60; }
+.rank-majid { color:#ffa300; border-color:#ffa300; background:rgba(255,163,0,0.1); }
+.rank-madin { color:#ff4d4d; border-color:#ff4d4d; background:rgba(255,77,77,0.1); }
+.rank-svelom { color:#f9b836; border-color:#f9b836; background:rgba(255,193,3,0.1); }
+.rank-sz6v { color:#fff; border-color:#ffdf60; background:rgba(255,255,255,0.1); }
+
+.rules-list { list-style:none; padding-right:0; }
+.rules-list li { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; line-height:1.6; }
+.rules-list i { color: var(--text-gold); margin-top:3px; }
+
 </style>
 </head>
 <body>
+<div class="container">
+<header>
+    <h1>𝗦𝗧𝗥 𝗖𝗢ＭＭ𝗨𝗡𝗜𝗧𝗬</h1>
+    <p>وجهتك الذهبية للترفيه ومغامرات ماين كرافت</p>
+</header>
 
-<h1>شرح نظام ريبو كوينز</h1>
+<div class="tab-container">
+    <div class="tabs">
+        <div class="tab-btn active" data-tab="intro">تعريف السيرفر</div>
+        <div class="tab-btn" data-tab="management">إدارة السيرفر</div>
+        <div class="tab-btn" data-tab="social">وسائل التواصل</div>
+        <div class="tab-btn" data-tab="map">خريطة السيرفر</div>
+        <div class="tab-btn" data-tab="rules">قوانين السيرفر</div>
+        <div class="tab-btn" data-tab="goal">الهدف المجتمعي</div>
+    </div>
 
-<section>
-<h2>1. فكرة النظام</h2>
-<p>نظام <strong>ريبو كوينز</strong> هو عملة افتراضية تُستخدم داخل السيرفر للترفيه والتنظيم فقط، مثل:</p>
-<ul>
-<li>المشاركة في الفعاليات</li>
-<li>الحصول على بطاقات خاصة</li>
-<li>الحصول على رتب أو مميزات داخل السيرفر</li>
-</ul>
-<p>الهدف: العملة للمتعة والمكافآت، وليست للبيع.</p>
-</section>
+    <!-- تعريف السيرفر -->
+    <div id="intro" class="tab-content active section">
+        <h2><i class="fas fa-book-open"></i> تعريف السيرفر</h2>
+        <div class="intro-card-grid">
+            <div class="intro-card">
+                <i class="fas fa-comments"></i>
+                <h4>كميونتي سوالف (Social Hub)</h4>
+                <p>شات متفاعل 24/7، بعيد عن الرسميات وبدون "نفسيات". مكانك المفضل لتبادل الأفكار، الضحك، وتكوين صداقات حقيقية.</p>
+            </div>
+            <div class="intro-card">
+                <i class="fas fa-star"></i>
+                <h4>فعاليات وجلسات (Events)</h4>
+                <p>جدول فعاليات أسبوعي، مسابقات صوتية، ألعاب ذكاء، وتحديات تفاعلية بجوائز ورتب حصرية.</p>
+            </div>
+            <div class="intro-card">
+                <i class="fas fa-cubes"></i>
+                <h4>ماين كرافت (Minecraft)</h4>
+                <p>بيئة لعب ممتعة (Survival) تركز على التعاون والإبداع، مع حماية كاملة لمجهوداتكم وتصاميمكم.</p>
+            </div>
+        </div>
+    </div>
 
-<section>
-<h2>2. اسم العملة وسعرها</h2>
-<p><strong>العملة:</strong> ريبو كوينز (Repo Coins)</p>
-<p><strong>سعر الصرف:</strong> 10,000 كردت ديسكورد = 100 ريبو كوينز</p>
-<ul>
-<li>الحصول على الريبو أصعب من الكردت للحفاظ على قيمتها.</li>
-<li>لا تُباع خارج السيرفر.</li>
-</ul>
-</section>
+    <!-- إدارة السيرفر والفريق -->
+    <div id="management" class="tab-content section">
+        <h2><i class="fas fa-shield-halved"></i> إدارة السيرفر</h2>
+        <div class="grid">
+            <a href="#" class="card"><img src="https://cdn.discordapp.com/avatars/944053364323405914/73bc30883d61ed7bc6a000b9c3ca375d.webp" style="width:70px;border-radius:50%;border:2px solid var(--text-gold);"><h3>Sanji</h3><div class="rank-tag rank-sanji">Owner Ship</div></a>
+            <a href="#" class="card"><img src="https://cdn.discordapp.com/avatars/1134505693861388338/f4a8d73d777cc5e1faf21d912a23efe0.webp" style="width:70px;border-radius:50%;border:2px solid var(--text-gold);"><h3>Baki</h3><div class="rank-tag rank-black">Owner</div></a>
+            <a href="#" class="card"><img src="https://cdn.discordapp.com/avatars/1190396076222587002/faadabf1a6b0a9dfc7b1dd55ca55b0c9.webp" style="width:70px;border-radius:50%;border:2px solid var(--text-gold);"><h3>Mustafa</h3><div class="rank-tag rank-black">Co Owner</div></a>
+        </div>
 
-<section>
-<h2>3. استخدامات الريبو كوينز</h2>
-<ul>
-<li>دخول الفعاليات الخاصة التي تتطلب رسوم</li>
-<li>شراء البطاقات مع ميزات خاصة</li>
-<li>الحصول على رتب أو مميزات داخل السيرفر</li>
-<li>المشاركة بالمسابقات والتحديات</li>
-</ul>
-</section>
+        <h2 style="margin-top:25px;"><i class="fas fa-users-gear"></i> إدارة الفريق</h2>
+        <div class="grid">
+            <a href="#" class="card"><h3>Woel</h3><div class="rank-tag rank-majid">King Ship</div></a>
+            <a href="#" class="card"><h3>Madin</h3><div class="rank-tag rank-madin">Co Founder</div></a>
+            <a href="#" class="card"><h3>Svelom</h3><div class="rank-tag rank-svelom">Manager</div></a>
+            <a href="#" class="card"><h3>SZ6V</h3><div class="rank-tag rank-sz6v">واسطة 😹</div></a>
+        </div>
+    </div>
 
-<section>
-<h2>4. نظام البطاقات (Cards)</h2>
-<p>البطاقات نوعين:</p>
-<h3 class="card-type">أ) بطاقات عامة (تُباع بالريبو)</h3>
-<p>يمكن شراؤها واستخدامها بالفعاليات وأماكن أخرى.</p>
-<p><strong>سعر البطاقة:</strong> 50 ريبو كوينز لكل بطاقة</p>
-<ul>
-<li>بطاقة عكس الترتيب: تعكس ترتيب الفائزين</li>
-<li>بطاقة مضاعف الريبو: تضاعف الريبو المكتسب من فعالية واحدة</li>
-<li>بطاقة الحماية: تحمي من خصم النقاط أو العقوبة</li>
-<li>بطاقة التبادل: تبديل رتبة أو ترتيب مع لاعب آخر مرة واحدة</li>
-</ul>
+    <!-- وسائل التواصل -->
+    <div id="social" class="tab-content section">
+        <h2><i class="fas fa-share-nodes"></i> وسائل التواصل</h2>
+        <div class="grid">
+            <a href="#" class="card"><i class="fab fa-discord"></i> Discord Server</a>
+            <a href="#" class="card"><i class="fab fa-tiktok"></i> TikTok Account</a>
+        </div>
+    </div>
 
-<h3 class="card-type">ب) بطاقات نادرة (خاص بالفعاليات فقط)</h3>
-<ul>
-<li>بطاقة كسر الحد: تتجاوز الحدود المسموح بها مرة واحدة</li>
-<li>بطاقة الهجوم: تخفض نقاط لاعب آخر بشكل محدد</li>
-</ul>
-</section>
+    <!-- خريطة السيرفر -->
+    <div id="map" class="tab-content section">
+        <h2><i class="fas fa-map-location-dot"></i> خريطة السيرفر</h2>
+        <div class="grid">
+            <a href="#" class="card"><i class="fas fa-bullhorn" style="color:var(--text-gold)"></i> أخبار السيرفر</a>
+            <a href="#" class="card"><i class="fas fa-comments" style="color:var(--text-gold)"></i> الشات العام</a>
+            <a href="#" class="card"><i class="fas fa-gift" style="color:var(--text-gold)"></i> الفعاليات</a>
+            <a href="#" class="card"><i class="fas fa-lightbulb" style="color:var(--text-gold)"></i> الاقتراحات</a>
+            <a href="#" class="card"><i class="fas fa-headset" style="color:var(--text-gold)"></i> الدعم الفني</a>
+            <a href="#" class="card"><i class="fas fa-cubes" style="color:var(--text-gold)"></i> أخبار ماينكرافت</a>
+        </div>
+    </div>
 
-<section>
-<h2>5. الرتب والرواتب (بالريبو كوينز)</h2>
-<p>تم ترتيب الأقسام من الأصعب للأخف، والرواتب تم تعديلها حسب صعوبة كل قسم والرتبة:</p>
+    <!-- القوانين -->
+    <div id="rules" class="tab-content section">
+        <h2><i class="fas fa-scroll"></i> قوانين السيرفر</h2>
+        <ul class="rules-list">
+            <li><i class="fas fa-circle-check"></i> ¹- يجب احترام الأعضاء / الإدارة و عدم الإساءة لهم</li>
+            <li><i class="fas fa-circle-check"></i> ²- السب و الشتـم بكل أنواعه و سبام الكلام</li>
+            <li><i class="fas fa-circle-check"></i> ³- عدم التحدث عن السياسة / الطوائف / العنصرية</li>
+            <li><i class="fas fa-circle-check"></i> ⁴- ممنوع التبادل أو الطلبات مثل (رتبة / كريـدت / سيرفرات)</li>
+            <li><i class="fas fa-circle-check"></i> ⁵- عدم ذكر أسماء سيرفرات حتى لو كان يوتيوبر</li>
+            <li><i class="fas fa-circle-check"></i> ⁶- عدم استخدام أوامر البوتات إلا بالشات مخصص لها</li>
+            <li><i class="fas fa-circle-check"></i> ⁷- عدم التلميح بالسب أو التغازل بكل أنواعه</li>
+            <li><i class="fas fa-circle-check"></i> ⁸- عدم إرسال روابط سيرفرات في سيرفرنا أو بالخاص</li>
+            <li><i class="fas fa-circle-check"></i> ⁹- عدم التدخل بشؤون الادارة و عدم إزعاجهم</li>
+            <li><i class="fas fa-circle-check"></i> ¹⁰- مشاكل الخاص ليس لدينا أي علاقة فيها</li>
+        </ul>
+    </div>
 
-<h3 class="salary">1. الإدارة (الأصعب)</h3>
-<ul>
-<li>رئيس الإدارة: 15,000</li>
-<li>نائب الإدارة: 14,000</li>
-<li>مساعد الإدارة: 13,500</li>
-<li>5A: 13,000</li>
-<li>4A: 12,500</li>
-<li>3A: 12,000</li>
-<li>2A: 11,500</li>
-<li>1A: 11,000</li>
-<li>منظم الإدارة: 10,500</li>
-</ul>
+    <!-- الهدف المجتمعي -->
+    <div id="goal" class="tab-content section">
+        <h2><i class="fas fa-bullseye"></i> Community Goal</h2>
+        <div style="display:flex; justify-content:space-between; font-weight:bold;">
+            <span>5,800 Members</span>
+            <span style="color:var(--text-gold)">10,000 Target</span>
+        </div>
+        <div style="height:32px; width:100%; background:#2d2d2d; border-radius:50px; margin-top:10px; overflow:hidden; border:2px solid var(--border-color);">
+            <div style="height:100%; width:58%; background:linear-gradient(90deg,#b8860b,#d4af37,#f39c12);"></div>
+        </div>
+        <p style="text-align:center; color:var(--text-gold); margin-top:10px;">58% Completed</p>
+    </div>
 
-<h3 class="salary">2. داخليه</h3>
-<ul>
-<li>رئيس داخليه: 14,000</li>
-<li>نائب داخليه: 13,500</li>
-<li>مساعد داخليه: 13,000</li>
-<li>5D: 12,500</li>
-<li>4D: 12,000</li>
-<li>3D: 11,500</li>
-<li>2D: 11,000</li>
-<li>1D: 10,500</li>
-<li>منظم داخليه: 10,000</li>
-</ul>
+</div>
+</div>
 
-<h3 class="salary">3. Active (تنشيط)</h3>
-<ul>
-<li>رئيس Active: 13,500</li>
-<li>نائب Active: 13,000</li>
-<li>مساعد Active: 12,500</li>
-<li>مسول تفاعل شاتات: 12,000</li>
-<li>مسول تفاعل فويسات: 11,500</li>
-<li>مسول تفاعل ماين: 11,000</li>
-<li>مسول ترحيب: 10,500</li>
-<li>مسول تنشيط: 10,000</li>
-<li>منظم Active: 9,500</li>
-</ul>
-
-<h3 class="salary">4. قيمز</h3>
-<ul>
-<li>رئيس قيمز: 13,500</li>
-<li>نائب قيمز: 13,000</li>
-<li>مساعد قيمز: 12,500</li>
-<li>مسول تصويتات: 12,000</li>
-<li>مسول بطولات: 11,500</li>
-<li>مسول أخبار: 11,000</li>
-<li>مسول تسريبات: 10,500</li>
-<li>مسول فعاليات يوميه: 10,000</li>
-<li>منظم قيمز: 9,500</li>
-</ul>
-
-<h3 class="salary">5. ماين</h3>
-<ul>
-<li>رئيس ماين: 13,000</li>
-<li>نائب ماين: 12,500</li>
-<li>مساعد ماين: 12,000</li>
-<li>مسول افكار سيرفرات: 11,500</li>
-<li>مسول بلوقنات: 11,000</li>
-<li>مسول بناء: 10,500</li>
-<li>مسول برمجة: 10,000</li>
-<li>مسول تشويقات: 9,500</li>
-<li>منظم ماين: 9,000</li>
-</ul>
-
-<h3 class="salary">6. فعاليات</h3>
-<ul>
-<li>رئيس الفعاليات: 12,500</li>
-<li>نائب الفعاليات: 12,000</li>
-<li>مساعد الفعاليات: 11,500</li>
-<li>مسول فعاليات مواقع: 11,000</li>
-<li>مسول فعاليات ماين: 10,500</li>
-<li>مسول بطولات الفعاليات: 10,000</li>
-<li>مسول تجهيزات وتصميم: 9,500</li>
-<li>مسول افكار الفعاليات: 9,000</li>
-<li>منظم فعاليات: 8,500</li>
-</ul>
-
-<h3 class="salary">7. ميديا</h3>
-<ul>
-<li>رئيس ميديا: 12,500</li>
-<li>نائب ميديا: 12,000</li>
-<li>مساعد ميديا: 11,500</li>
-<li>مسول دعم الصفحات: 11,000</li>
-<li>مسول المونتاج: 10,500</li>
-<li>مسول افكار: 10,000</li>
-<li>مسول تنظيم الجداول: 9,500</li>
-<li>مسول تصميم: 9,000</li>
-<li>منظم ميديا: 8,500</li>
-</ul>
-
-<h3 class="salary">8. مودات</h3>
-<ul>
-<li>رئيس MSP: 12,000</li>
-<li>نائب MSP: 11,500</li>
-<li>مساعد MSP: 11,000</li>
-<li>مسول أول: 10,500</li>
-<li>مسول ثاني: 10,000</li>
-<li>مسول ثالث: 9,500</li>
-<li>مسول رابع: 9,000</li>
-<li>مسول خامس: 8,500</li>
-<li>منظم MSP: 8,000</li>
-</ul>
-
-<section>
-<h2>6. المبدأ العام</h2>
-<ul>
-<li>العملة للترفيه والمكافآت داخل السيرفر فقط</li>
-<li>البطاقات العامة متاحة للشراء بسعر 50 ريبو كوينز لكل بطاقة</li>
-<li>البطاقات النادرة خاصة بالفعاليات فقط</li>
-<li>الرواتب تختلف حسب صعوبة القسم والرتبة، كلما كانت المهمة أصعب، الراتب أعلى</li>
-<li>كل شيء واضح ومنظم للأعضاء</li>
-</ul>
-</section>
-
+<script>
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabContents = document.querySelectorAll(".tab-content");
+tabButtons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        tabButtons.forEach(b=>b.classList.remove("active"));
+        tabContents.forEach(c=>c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+});
+</script>
 </body>
 </html>
